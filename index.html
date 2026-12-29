@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小芽陪伴 · 从 42 天到 7 岁的家庭养育指南</title>
+  <meta name="description" content="给家长的分龄养育手册，陪伴宝宝从喂奶、睡觉、第一次微笑到独立思考，探索 AI 时代的家庭教育。">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="guide.js"></script>
+  <script defer src="family.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="home">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="search"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.3 16.3 5 5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="heart"><path d="M12 21C8 17.8 2.1 13.5 2.1 8.2 2.1 2.6 9 1.5 12 6c3-4.5 9.9-3.4 9.9 2.2 0 5.3-5.9 9.6-9.9 12.8Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="arrow"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="plus"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol viewBox="0 0 24 24" id="cross"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="shield"><path d="M12 2 3.5 5.5v6Q4 18 12 22q8-4 8.5-10.5v-6Z"/><path d="M12 8v7m-3.5-3.5h7"/></symbol>
+    <symbol viewBox="0 0 32 32" id="leaf"><path fill="#73a56a" stroke="none" d="M17 18Q14 2 31 3q1 15-14 15Z"/><path fill="#a3c475" stroke="none" d="M14 22Q0 22 1 8q15 1 13 14Z"/><path stroke="#598757" stroke-width="2.5" d="M15 29q-1-10 7-17M15 24l-6-8"/></symbol>
+    <symbol viewBox="0 0 24 24" id="list"><rect x="4" y="4" width="16" height="18" rx="3"/><rect fill="#47795d" x="8" y="2" width="8" height="5" rx="2"/><path d="m8.5 14 2.4 2.4 4.8-5"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 50 50" aria-hidden="true">
+        <path d="M24 15Q22 2 8 5q1 12 16 10" fill="#90b863"/><path d="M24 15Q24 1 40 2q-1 13-16 13" fill="#56875b"/>
+        <path d="M24 11C-2 11-4 47 24 47c29 0 27-36 0-36" fill="#ffbd4e"/>
+        <g stroke="#553e28" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M16 26v2m16-2v2m-11 3q3 5 6 0"/></g>
+        <g fill="#f18a53"><ellipse cx="12" cy="32" rx="3.5" ry="2"/><ellipse cx="36" cy="32" rx="3.5" ry="2"/></g>
+      </svg>小芽陪伴
+    </a>
+    <nav><a class="on" href="#home">首页</a><a href="#guide">分龄指南</a><a href="#ai">AI 时代育儿</a><a href="#faq">常见问题</a></nav>
+    <div class="utilities">
+      <button aria-label="搜索指南" id="find"><svg><use href="#search"/></svg></button>
+      <button id="favorites"><svg><use href="#heart"/></svg>我的收藏</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="badge"><svg viewBox="0 0 24 24" stroke="#eb9527" stroke-width="2.2"><circle cx="12" cy="12" r="5.3" fill="#ffb533" stroke="none"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>出生满 6 周</div>
+        <h1>宝宝 <span>42</span> 天啦<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M23 49C8 29 1 12 13 10q9-2 15 14C49-6 71 18 23 49Z" fill="#f28968" stroke="none"/></svg></h1>
+        <p>吃饱、睡好、被温柔地回应，<br>就是这个阶段最好的成长礼物。</p>
+        <button id="today" class="primary"><svg><use href="#list"/></svg>今日照护清单<svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="guide" aria-label="分龄指南">
+      <div id="ages" role="group" aria-label="选择年龄阶段"></div>
+      <div class="heading"><h2><svg><use href="#leaf"/></svg><span id="stageTitle">本阶段照护指南</span></h2><span id="period"></span>
+        <button id="warning"><svg><use href="#shield"/></svg>就医信号</button>
+      </div>
+      <div id="cards" aria-live="polite"></div>
+      <div class="note" id="note"></div>
+    </section>
+    <section id="ai">
+      <h2><svg><use href="#leaf"/></svg>AI 时代育儿</h2>
+      <p>从一次真实的观察开始，让她敢问、会试，也能说出自己的理由。</p>
+      <div class="aiBox">
+        <div id="aiAges" role="group" aria-label="选择 AI 教育年龄段"></div>
+        <article id="lesson" aria-live="polite"></article>
+      </div>
+    </section>
+    <section id="faq">
+      <h2><svg><use href="#leaf"/></svg>常见问题</h2>
+      <div id="questions"></div>
+    </section>
+  </main>
+  <footer><div class="wrap">小芽陪伴 · 0–7 岁家庭养育手册<button id="references">参考资料与使用说明 <svg><use href="#arrow"/></svg></button>
+    <p>供家庭科普参考。照护篇以健康足月宝宝为例，早产、低出生体重、有基础疾病或生长不理想，请和儿科医生单独制定计划。看诊时请以孩子的实际年龄为准。</p></div></footer>
+  <dialog aria-labelledby="dialogTitle"><div class="dialogTop"><button id="back" aria-label="返回"><svg><use href="#arrow"/></svg></button><strong id="dialogTitle"></strong><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div><div id="body"></div></dialog>
+</body>
+</html>
