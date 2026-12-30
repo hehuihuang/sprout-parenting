@@ -29,10 +29,17 @@ nav .on:after{content:'';position:absolute;height:4px;left:6%;right:6%;bottom:2p
 .intro,.card,.age{flex-direction:column}
 .badge{gap:8px;background:#fffcf1;color:#976027;border-radius:25px;font-size:14px;font-weight:650;padding:5px 14px;letter-spacing:.5px}
 .badge svg{width:18px;height:18px;stroke:#f5a628}
+.badge svg:last-child{width:15px;height:15px;stroke:currentColor}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(43px,4.2vw,57px);line-height:1.32;letter-spacing:1px;font-weight:850;color:#2c513d;margin:9px 0 14px}
-h1 span{font:800 1.22em/1.1 'Trebuchet MS',sans-serif;color:var(--orange);position:relative;letter-spacing:-2px}
-h1 span:after{content:'';position:absolute;width:116%;height:10%;left:-8%;bottom:-1%;border-top:5px solid #ffbf58;border-radius:50%;transform:rotate(-4deg)}
+#days{display:inline-block;font:800 1.22em/1.1 'Trebuchet MS',sans-serif;color:var(--orange);position:relative;letter-spacing:-2px;min-width:1ch}
+#days:after{content:'';position:absolute;width:116%;height:10%;left:-8%;bottom:-1%;border-top:5px solid #ffbf58;border-radius:50%;transform:rotate(-4deg)}
+#days:hover{color:#bd5b24}
+#days.long{font-size:1em}
+#ageForm label{font-weight:600}
+#ageInput{display:block;width:100%;margin-top:10px;border:1px solid #b9cec0;border-radius:12px;padding:10px 14px;background:white;font-size:20px}
+#ageForm .row{justify-content:flex-end;gap:24px;padding:0}
+#ageForm .primary{margin:0}
 h1 svg{width:.78em;height:.78em;margin-left:10px;vertical-align:top;transform:rotate(9deg)}
 .intro p{font-size:clamp(16px,1.32vw,19px);color:#575b45;letter-spacing:.7px;line-height:1.85}
 .primary{background:var(--green);color:white;border-radius:35px;padding:12px 24px;font-weight:600;gap:10px;margin-top:24px;transition:.2s}
@@ -136,6 +143,7 @@ article .save{width:auto;border-radius:28px;padding:8px 16px;background:#eff2e9;
  h2{font-size:22px}
 }
 @media(max-width:660px){
+ h1:has(#days.long){font-size:min(8.6vw,42px)}
  .wrap{width:92%}.utilities{gap:6px}#favorites{padding:6px 11px;font-size:13px;gap:5px}#favorites svg{width:17px}
  .brand{font-size:20px;gap:6px}nav{justify-content:space-between;font-size:14px}
  .hero{height:auto;background-size:100% auto;background-position:bottom;border-radius:22px;padding:22px 0 40%}

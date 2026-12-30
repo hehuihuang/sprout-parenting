@@ -53,7 +53,60 @@ function showLesson(index) {
 $('#ages').innerHTML = ages.map((age,i)=>`<button class="age" data-age="${i}">${toy(i)}${age}</button>`).join('');
 $('#aiAges').innerHTML = lessons.map((a,i)=>`<button data-ai="${i}">${a[0]}</button>`).join('');
 $('#questions').innerHTML = faq.map(a=>`<details><summary>${a[0]}${icon('plus')}</summary><article>${content(a)}${saveButton(a,true)}</article></details>`).join('');
-showAge(0);
+
+// 用本地日历日期计算日龄，避免夏令时和填写时刻影响跨天计数。
+function calendarDay() {
+  const now = new Date();
+  return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()) / 86400000;
+}
+let birthDay = read('sprout-birth-day');
+let currentStage;
+function refreshAge(resetStage=false) {
+  const today = calendarDay();
+  const days = birthDay === null ? 42 : Math.max(0,today-birthDay);
+  const birth = new Date((today-days)*86400000);
+  const stage = [0,3,6,12,24,36,48,72].findLastIndex(months=>{
+    const month = birth.getUTCMonth()+months;
+    const year = birth.getUTCFullYear();
+    const last = new Date(Date.UTC(year,month+1,0)).getUTCDate();
+    return Date.UTC(year,month,Math.min(last,birth.getUTCDate())) <= today*86400000;
+  });
+  $('#days').textContent = days;
+  $('#days').setAttribute('aria-label',`出生 ${days} 天，点击修改天数`);
+  $('#days').classList.toggle('long',days>=1000);
+  $('#weeks').textContent = days<7 ? '出生第一周' : `出生满 ${Math.floor(days/7)} 周`;
+  if (stage!==currentStage || resetStage) {
+    currentStage = stage;
+    showAge(stage);
+  }
+}
+function editDays() {
+  openPanel('修改宝宝天数',`<form id="ageForm">
+    <label for="ageInput">今天是宝宝出生后多少天？</label>
+    <input id="ageInput" type="number" inputmode="numeric" min="0" max="9999" step="1" required aria-describedby="ageHelp" value="${$('#days').textContent}">
+    <p class="note" id="ageHelp">出生当天算 0 天。保存后每天自动增加 1 天，周龄和推荐阶段也会随之更新。仅保存在当前浏览器。</p>
+    <div class="row"><button type="button" id="cancelAge">取消</button><button class="primary" type="submit">保存</button></div>
+  </form>`);
+  const input = $('#ageInput');
+  input.focus();
+  input.select();
+  $('#cancelAge').onclick = () => dialog.close();
+  $('#ageForm').onsubmit = e=>{
+    e.preventDefault();
+    birthDay = calendarDay()-input.valueAsNumber;
+    storeLocal('sprout-birth-day',birthDay);
+    refreshAge(true);
+    dialog.close();
+  };
+}
+$('#days').onclick = $('.badge').onclick = editDays;
+refreshAge();
+setInterval(()=>{
+  if (!document.hidden && birthDay!==null) refreshAge();
+},60000);
+document.addEventListener('visibilitychange',()=>{
+  if (!document.hidden) refreshAge();
+});
 
 let returnToList;
 function openPanel(heading, html, back) {
@@ -92,14 +145,16 @@ function favorites() {
 }
 let daily = read('sprout-today');
 function today() {
+  refreshAge();
   const date = new Date().toLocaleDateString('zh-CN');
-  if (daily?.date !== date) daily = {date, checks:[]};
+  const tasks = currentStage===0 ? checklist : guides[currentStage];
+  if (daily?.date !== date || (daily.stage ?? 0)!==currentStage) daily = {date, stage:currentStage, checks:[]};
   openPanel('今日照护清单',`<div id="progress"></div>
-    <p class="note">给 42 天宝宝的日常提醒，每天自动重置。勾选只表示今天留意过，喂奶和睡眠安全每次都要关注。</p>
-    ${checklist.map(([task,info],i)=>`<label class="check"><input type="checkbox" value="${i}" ${daily.checks.includes(i)?'checked':''}><span>${task}<small>${info}</small></span></label>`).join('')}
+    <p class="note">给 ${$('#days').textContent} 天宝宝的日常提醒，每天自动重置。勾选只表示今天留意过。${currentStage===0?'喂奶和睡眠安全每次都要关注。':''}</p>
+    ${tasks.map(([task,info],i)=>`<label class="check"><input type="checkbox" value="${i}" ${daily.checks.includes(i)?'checked':''}><span>${task}<small>${info}</small></span></label>`).join('')}
     <button id="warningLink">${icon('shield')}哪些情况需要立即就医？</button>`);
   function progress(){
-    $('#progress').textContent = date+'　已留意 '+daily.checks.length+' / '+checklist.length;
+    $('#progress').textContent = date+'　已留意 '+daily.checks.length+' / '+tasks.length;
   }
   progress();
   document.querySelectorAll('.check input').forEach(input=>input.onchange=()=>{
@@ -115,9 +170,9 @@ $('#warning').onclick = () => openArticle(urgent);
 $('#favorites').onclick = favorites;
 $('#find').onclick = () => find();
 $('#references').onclick = () => openPanel('参考资料与使用说明',`<article>
-  <p>这是一份从出生满 42 天出发的静态手册，首页日龄固定，成长后可手动选择年龄段。分龄区间从满该月龄或年龄开始，最后一档包括 7 岁。活动和对话为家庭示例，可按兴趣调整，不是发育考核。</p>
+  <p>点击首页橙色数字可修改日龄。默认展示 42 天，首次保存后按本地日期自动更新。可随时手动浏览其他阶段。分龄区间从满该月龄或年龄开始，最后一档包括 7 岁。活动和对话为家庭示例，可按兴趣调整，不是发育考核。</p>
   <h4>健康信息</h4><p>参考以下机构的公开科普，不能代替个体诊疗。地区、配方产品及个体情况有差异，体检、接种、营养与补充剂请遵从当地医护建议。</p>
-  <h4>隐私与使用</h4><p>无需账号，不接入 AI 服务。清单和收藏仅存本浏览器，隐私模式、文件路径或浏览器设置可能影响保存。点击资料会在新标签页打开外部网站，需联网。</p>
+  <h4>隐私与使用</h4><p>无需账号，不接入 AI 服务。根据天数推算的出生日期、清单和收藏仅存本浏览器，隐私模式、文件路径或浏览器设置可能影响保存。点击资料会在新标签页打开外部网站，需联网。</p>
   ${links(Object.keys(sources).join(' '))}</article>`);
 $('#back').onclick = () => returnToList();
 $('#close').onclick = () => dialog.close();

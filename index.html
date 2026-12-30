@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小芽陪伴 · 从 42 天到 7 岁的家庭养育指南</title>
+  <title>小芽陪伴 · 0–7 岁家庭养育指南</title>
   <meta name="description" content="给家长的分龄养育手册，陪伴宝宝从喂奶、睡觉、第一次微笑到独立思考，探索 AI 时代的家庭教育。">
   <link rel="stylesheet" href="style.css">
   <script defer src="guide.js"></script>
@@ -39,8 +39,8 @@
   <main class="wrap">
     <section class="hero">
       <div class="intro">
-        <div class="badge"><svg viewBox="0 0 24 24" stroke="#eb9527" stroke-width="2.2"><circle cx="12" cy="12" r="5.3" fill="#ffb533" stroke="none"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>出生满 6 周</div>
-        <h1>宝宝 <span>42</span> 天啦<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M23 49C8 29 1 12 13 10q9-2 15 14C49-6 71 18 23 49Z" fill="#f28968" stroke="none"/></svg></h1>
+        <button class="badge" aria-haspopup="dialog" title="修改宝宝天数"><svg viewBox="0 0 24 24" stroke="#eb9527" stroke-width="2.2"><circle cx="12" cy="12" r="5.3" fill="#ffb533" stroke="none"/><path d="M12 1v2M12 21v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span id="weeks">出生满 6 周</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg></button>
+        <h1>宝宝 <button id="days" aria-haspopup="dialog" title="点击修改天数">42</button> 天啦<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M23 49C8 29 1 12 13 10q9-2 15 14C49-6 71 18 23 49Z" fill="#f28968" stroke="none"/></svg></h1>
         <p>吃饱、睡好、被温柔地回应，<br>就是这个阶段最好的成长礼物。</p>
         <button id="today" class="primary"><svg><use href="#list"/></svg>今日照护清单<svg><use href="#arrow"/></svg></button>
       </div>
