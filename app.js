@@ -72,6 +72,7 @@ function refreshAge(resetStage=false) {
     return Date.UTC(year,month,Math.min(last,birth.getUTCDate())) <= today*86400000;
   });
   $('#days').textContent = days;
+  syncMenu(days);
   $('#days').setAttribute('aria-label',`出生 ${days} 天，点击修改天数`);
   $('#days').classList.toggle('long',days>=1000);
   $('#weeks').textContent = days<7 ? '出生第一周' : `出生满 ${Math.floor(days/7)} 周`;

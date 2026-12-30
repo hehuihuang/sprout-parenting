@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="guide.js"></script>
   <script defer src="family.js"></script>
+  <script defer src="meals.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body id="home">
@@ -30,7 +31,7 @@
         <g fill="#f18a53"><ellipse cx="12" cy="32" rx="3.5" ry="2"/><ellipse cx="36" cy="32" rx="3.5" ry="2"/></g>
       </svg>小芽陪伴
     </a>
-    <nav><a class="on" href="#home">首页</a><a href="#guide">分龄指南</a><a href="#ai">AI 时代育儿</a><a href="#faq">常见问题</a></nav>
+    <nav><a class="on" href="#home">首页</a><a href="#guide">分龄指南</a><a href="#ai">AI 时代育儿</a><a href="#mom">妈妈菜单</a><a href="#faq">常见问题</a></nav>
     <div class="utilities">
       <button aria-label="搜索指南" id="find"><svg><use href="#search"/></svg></button>
       <button id="favorites"><svg><use href="#heart"/></svg>我的收藏</button>
@@ -59,6 +60,72 @@
       <div class="aiBox">
         <div id="aiAges" role="group" aria-label="选择 AI 教育年龄段"></div>
         <article id="lesson" aria-live="polite"></article>
+      </div>
+    </section>
+    <section id="mom">
+      <div class="menuHeading">
+        <h2><svg><use href="#leaf"/></svg>妈妈菜单</h2>
+        <div class="weekPicker">
+          <button id="prevWeek" aria-label="上一周"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <select id="mealWeek" aria-label="选择产后周数"></select>
+          <button id="nextWeek" aria-label="下一周"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <p></p>
+      <div class="menuBook">
+        <div class="weekTip" aria-live="polite">
+          <svg viewBox="0 0 100 86" aria-hidden="true">
+            <ellipse cx="49" cy="76" rx="40" ry="5" fill="#efdbb7"/>
+            <path d="M16 47H7a5 5 0 0 0 0 10h9m67 0h9a5 5 0 0 0 0-10h-9" stroke="#587559" stroke-width="5"/>
+            <path d="M13 40h72v17q0 18-17 18H30Q13 75 13 57Z" fill="#89b38d"/>
+            <path d="M13 40h72v8H13" fill="#659573"/>
+            <path d="M49 68q-18-12-9-15 5-2 9 3 5-6 10-2 5 5-10 14" fill="#fffbe9"/>
+            <g transform="rotate(-12 14 34)"><rect x="40" y="15" width="19" height="10" rx="5" fill="#638b66"/><path d="M10 40Q12 22 49 22t39 18" fill="#95c19a"/><path d="M10 40h78" stroke="#587559" stroke-width="5"/><path d="M22 33q5-4 13-5" stroke="#e4f0d1" stroke-width="3"/></g>
+            <path d="M78 9q-10-7-8 1l9 7 6-10q-1-5-7 2" fill="#ee9369"/>
+          </svg>
+          <div><h3 id="menuTheme"></h3><p id="mealTip"></p></div>
+        </div>
+        <div id="mealDays" role="group" aria-label="选择产后天数"></div>
+        <table aria-label="产后一周食谱">
+          <thead><tr>
+            <th scope="col">产后天数</th>
+            <th scope="col"><svg viewBox="0 0 64 56" aria-hidden="true">
+              <g transform="rotate(-12 25 27)"><path d="M8 45V28C-11 9 42-5 43 17q0 7-5 10v18Z" fill="#dc944e"/><path d="M12 41V25C-5 10 43 2 38 20l-4 5v16Z" fill="#ffdf98"/></g>
+              <path d="M18 35Q21 23 32 24q9-15 21-2 1 6 7 13 6 15-14 15-8 5-18 0-12-2-10-15" fill="#fff" stroke="#edd3a7"/><circle cx="40" cy="36" r="10" fill="#ffb42d"/><path d="M35 33q2-4 6-3" stroke="#fff3b8" stroke-width="3"/>
+            </svg>早餐</th>
+            <th scope="col"><svg viewBox="0 0 64 56" aria-hidden="true">
+              <path d="M36 30 51 3m-7 28L61 8" stroke="#a56644" stroke-width="3"/>
+              <path d="M7 30q-4-12 6-13 0-8 10-7Q32 0 40 11q13-2 13 9 9 0 5 11" fill="#fff9e9" stroke="#e7c99f"/>
+              <path d="m26 15 3-2m4 8 4-2m6-2 2 2" stroke="#e7c99f"/>
+              <path d="M21 46h22v7H21" fill="#538e7e"/><path d="M4 26h56q-3 24-28 24T4 26" fill="#83b8a0"/><path d="M5 31h54" stroke="#e9f4d2" stroke-width="3"/>
+            </svg>午餐</th>
+            <th scope="col"><svg viewBox="0 0 64 56" aria-hidden="true">
+              <ellipse cx="32" cy="30" rx="31" ry="22" fill="#d4e5f2"/><ellipse cx="32" cy="29" rx="26" ry="17" fill="#fffcf5"/>
+              <path d="M19 26 5 17v22l14-8q20 20 37-3-22-19-37-2" fill="#ec956c"/><circle cx="45" cy="27" r="2" fill="#664f41"/><path d="m26 26 4 4-4 5m8-12 4 5-4 7" stroke="#ffe0b3" stroke-width="3"/>
+              <path d="M19 22Q6 20 9 8q12 2 10 14Q21 7 33 8q0 10-14 14" fill="#76a462"/>
+            </svg>晚餐</th>
+            <th scope="col"><svg viewBox="0 0 64 56" aria-hidden="true">
+              <path d="M32 17q-2-8 2-13" stroke="#92643e" stroke-width="4"/><path d="M31 14Q30 1 14 4q2 12 17 10" fill="#8db65e"/>
+              <path d="M32 16C5 2 2 37 20 50q5 3 12 0 8 3 12 0 24-18 8-34-7-6-20 0" fill="#ee8163"/><path d="M17 30q0-7 6-9" stroke="#ffcaab" stroke-width="4"/>
+            </svg>加餐</th>
+          </tr></thead>
+          <tbody id="mealRows"></tbody>
+        </table>
+        <details>
+          <summary>份量、食材替换与哺乳期提示<svg><use href="#plus"/></svg></summary>
+          <article>
+            <h4>按胃口添饭</h4>
+            <p>供已获准正常进食的产后妈妈参考。分娩当天记为 0 天，可参考第 1 天。每餐尽量搭配主食、鱼禽肉蛋或豆类和蔬菜。哺乳时通常需要更多能量，可以加一份主食或点心，手边备好水。汤里的肉和菜也一起吃。</p>
+            <h4>灵活替换</h4>
+            <p>不耐受乳糖可以选无乳糖奶，也可选强化钙的无糖豆奶。坚果过敏可换成能耐受的其他食物。鱼虾可换成鸡肉或豆腐。哺乳期优先选低汞鱼虾，如三文鱼、鳕鱼和虾，每周共 2–3 份，每份约 110 克（烹调前）。肉、鱼、虾和蛋充分做熟。</p>
+            <p>剖宫产后尚未恢复常规饮食、产后贫血、血糖或血压异常，或有食物过敏等情况，请按医生或营养师的个人方案调整。周次仅为排餐参考。</p>
+            <div class="sources">
+              <a href="https://www.chinacdc.cn/jkkp/yyjk/rqyy/202609/t20260910_1839987.html" target="_blank" rel="noopener noreferrer">中国疾控中心 · 哺乳期营养 ↗</a>
+              <a href="https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/diet/" target="_blank" rel="noopener noreferrer">NHS · 哺乳期饮食 ↗</a>
+              <a href="https://www.fda.gov/food/consumers/advice-about-eating-fish" target="_blank" rel="noopener noreferrer">FDA · 鱼类选择与份量 ↗</a>
+            </div>
+          </article>
+        </details>
       </div>
     </section>
     <section id="faq">
